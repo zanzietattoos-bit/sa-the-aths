@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<title>THE ATHS — Signal Archive</title>
+<link rel="stylesheet" href="shared/archive.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<nav class="sa-nav"><a href="https://zanzietattoos-bit.github.io/signal-archive/">← Signal Archive</a><span class="disp">THE ATHS</span></nav>
+<div class="page">
+ <header class="hero" id="hero">
+  <div class="signwrap"><h1 class="sign disp"><span class="the">The</span><span class="word"><button type="button" class="slot" id="slot" aria-label="The missing letter. Press to put it back."><span class="bee">B</span></button><span>ATHS</span></span></h1>
+   <p class="sub disp">God Mode Ascension Protocol</p>
+   <p class="bcap" id="bcap">The council took the B off the front in ‘99. Press the empty slot, or play room one, to hand it back.</p></div>
+  <figure class="poster"><img src="artwork/cover.jpg" alt="Album art: THE ATHS" width="900" height="900"><figcaption>Rook Anvil — THE ATHS</figcaption></figure>
+  <section class="about" aria-labelledby="abh"><h2 class="disp" id="abh">About this record</h2>
+   <p id="desc"></p><p class="mono" id="meta"></p></section>
+ </header>
+ <main>
+  <section class="pool" id="pool" aria-label="Album player" data-deep="0">
+   <div class="pool-in">
+    <div class="now"><img id="curcover" src="artwork/cover.jpg" alt=""><div><div class="depth mono" id="depth">DEPTH 0.0 m — CHOOSE A ROOM</div><div class="ptitle disp" id="ptitle">THE ATHS</div><p class="quote" id="quote">One ticket, good for seven rooms.</p></div></div>
+    <div id="player"></div>
+   </div>
+  </section>
+ </main>
+ <section class="credits" aria-labelledby="crh"><h2 class="disp" id="crh">Credits</h2><div id="credits"></div></section>
+</div>
+<script src="manifest.js"></script>
+<script src="shared/signal-player.js"></script>
+<script>
+(function(){
+ var M=window.ALBUM_MANIFEST, root=document.getElementById('player');
+ var api=SignalPlayer.mount(root,M);
+ document.getElementById('desc').textContent=M.description;
+ document.getElementById('meta').textContent=M.track_count+' tracks · '+SignalPlayer.fmt(M.total_duration)+' · MP3 320 kbps';
+ var c=M.credits, ch=document.getElementById('credits');
+ [['Rook Anvil — producer & writer'],['Made with Suno. '+c.voice_and_music],[c.artwork],[c.tile_credit],['Audio: '+M.audio_note],['Suno playlist (public): '+M.suno_playlist]].forEach(function(r,i){var p=document.createElement('p');p.textContent=r[0];if(i>=4)p.className='tiny';ch.appendChild(p);});
+ var slot=document.getElementById('slot'), hero=document.getElementById('hero');
+ function restore(){hero.classList.add('restored');document.getElementById('bcap').textContent='There it is. Mind the corners.';}
+ slot.addEventListener('click',restore);
+ root.addEventListener('sp:track',function(e){
+  var t=e.detail.track;
+  document.getElementById('curcover').src=t.cover; document.getElementById('ptitle').textContent=t.title;
+  document.getElementById('depth').textContent='DEPTH '+t.depth_m+' m — ROOM '+t.n+' OF 9';
+  document.getElementById('quote').textContent='“'+t.quote.replace(/^“|”$/g,'')+'”';
+  document.getElementById('pool').setAttribute('data-deep', t.n>6?'2':(t.n>3?'1':'0'));
+  if(t.n===1) restore();
+ });
+})();
+</script>
+</body>
+</html>
